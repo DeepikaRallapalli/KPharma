@@ -1,0 +1,61 @@
+﻿Voice Entry User Flow & Mobile Screen Requirements
+________________
+
+
+1. Voice Entry User Flow
+[Start Session] 
+       │
+       ▼
+[Tap & Hold / Hands-Free Voice Trigger]
+       │
+       ▼
+[Real-Time Transcription & Visual Waveform]
+       │
+       ▼
+[AI Parsing & Classification into KODE Framework]
+       │
+       ▼
+[Interactive Preview & Structured Field Mapping] 
+       │
+       ├─► (Optional) Manual Polish / Voice Correction
+       │
+       ▼
+[Confirm & Log Entry]
+       │
+       ▼
+[Automated Updates to Weekly Summary & Deadlines]
+* Step 1: Initiation
+   * The user taps a dedicated mic button or uses a voice trigger ("Hey KODE, start daily wrap-up") on the mobile app interface.
+* Step 2: Natural Speech Input
+   * The brand manager speaks naturally about their day, mixing topics (e.g., "Met with Medical on the KOL deck, committed 50k for the new campaign, and need Sales feedback on sample kits by Friday").
+* Step 3: Real-Time Audio Feedback & Transcription
+   * Live audio waveforms and streaming text transcription provide immediate visual feedback.
+* Step 4: AI Field Extraction & Structuring
+   * The AI parses the transcript and maps extracted information directly into the four KODE categories:
+      * O (Operations & Approvals): Medical cross-functional ask; ₹50,000 budget committed.
+      * E (Execution & Follow-ups): Action item for Sales feedback; Due Date: Friday.
+* Step 5: Review & Confirmation
+   * The user sees a populated, card-based preview of the day page with confidence highlights. They can voice-correct ("Change budget to 60k") or tap to edit manually before finalizing.
+________________
+
+
+2. Mobile App Screen Requirements
+A. Main Day Page Screen (Default View)
+* Header Bar:
+   * Date selector, Day-of-Week toggle (Mon–Sat), and Brand/Cycle indicator.
+   * "Today's One Priority" callout banner at the very top.
+* KODE Section Cards:
+   * KPIs & Market Pulse (K): Metric comparison table (Target vs. Actual vs. Trend for Sales, Market Share, Rx Trend) with competitor move tags (Launch, Price, Campaign, Field tip).
+   * Operations & Approvals (O): Approval tracker (Item, MLR/Medical, Agency, Status), Budget Committed input line, and expandable Cross-Functional Asks checklist (Medical, Regulatory, Supply, Sales, Finance).
+   * Decisions & Insights (D): Structured grid for Decisions, Why, Agreed By, alongside dedicated text blocks for Field Feedback and KOL/Advisory Insights.
+   * Execution & Follow-ups (E): Interactive task list (Next Action, Owner, Due Date, Status checkbox), "Waiting On" section, and End-of-Day Wrap-up summary.
+* Persistent Audio Dock:
+   * Floating Action Button (FAB) with a microphone icon pinned to the bottom right/center for one-tap voice logging anywhere on the page.
+B. Active Voice Recording Overlay
+* Visualizer: Dynamic sound wave animation demonstrating real-time voice input capture.
+* Live Transcript Feed: Auto-scrolling text box showing transcribed speech.
+* Control Actions: Pause, Cancel, and "Done/Parse" buttons.
+C. Parsed Entry Review Screen
+* Split View / Card Stack: Displays raw voice transcript alongside mapped KODE fields.
+* Confidence Highlighting: Unclear terms (e.g., drug names, specific medical jargon) highlighted for quick user verification.
+* One-Tap Confirm: "Save to Journal" button that syncs data across search indexes and auto-populates weekly summaries.

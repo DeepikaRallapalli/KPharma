@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy-950: #081224;
+  --color-navy-900: #0c1a30;
+  --color-navy-800: #122442;
+  --color-navy-700: #1c3256;
+
+  --color-blue-accent: #1e4072;
+  --color-blue-mid: #2c528c;
+  --color-blue-soft: #e9eff8;
+  --color-blue-mist: #f1f5fb;
+
+  --color-gold-600: #1e4072;
+  --color-gold-500: #2c528c;
+  --color-gold-400: #f1ece0;
+  --color-gold-300: #f1ece0;
+  --color-gold-100: #e9eff8;
+
+  --color-parchment: #faf7f1;
+  --color-parchment-2: #f2ede3;
+  --color-rule: #e4ddd0;
+  --color-ink: #102038;
+  --color-ink-muted: #5a6678;
+
+  --color-emerald-ink: #143a6b;
+  --color-emerald-soft: #e3ecf7;
+  --color-crimson-ink: #0c1a30;
+  --color-crimson-soft: #e3eaf4;
+  --color-amber-ink: #1e4072;
+  --color-amber-soft: #e8eff8;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-parchment);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Leather texture for the KODE cover surfaces (Blue & Ivory) */
+.leather-surface {
+  background-image:
+    radial-gradient(circle at 22% 18%, rgba(241, 236, 224, 0.08), transparent 48%),
+    radial-gradient(circle at 80% 85%, rgba(8, 18, 36, 0.42), transparent 55%),
+    repeating-radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.015) 0, rgba(255, 255, 255, 0.015) 1px, transparent 1px, transparent 3px);
+}
+
+/* Raised ivory foil lettering effect on deep navy surfaces */
+.gold-emboss {
+  background: linear-gradient(180deg, #ffffff 0%, #f5f0e6 42%, #d8cfc0 78%, #f1ece0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(8, 18, 36, 0.55));
+}
+
+/* Sculpted Rooster-K emblem tints matching Blue & Ivory */
+.emblem-ivory {
+  filter: grayscale(1) sepia(0.14) brightness(1.24) contrast(0.96)
+    drop-shadow(0 2px 6px rgba(8, 18, 36, 0.42));
+}
+
+.emblem-blue {
+  filter: grayscale(1) sepia(1) hue-rotate(182deg) saturate(2.4) brightness(0.42) contrast(1.3);
+}
+
+/* Fine notebook stitch edge */
+.cover-stitch {
+  box-shadow:
+    inset 0 0 0 1px rgba(241, 236, 224, 0.24),
+    inset 0 0 0 7px transparent,
+    inset 0 0 0 8px rgba(241, 236, 224, 0.09);
+}
+
+/* Subtle custom scrollbar */
+.kode-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.kode-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.kode-scroll::-webkit-scrollbar-thumb {
+  background: rgba(16, 32, 56, 0.16);
+  border-radius: 9999px;
+}
+.kode-scroll-dark::-webkit-scrollbar-thumb {
+  background: rgba(241, 236, 224, 0.26);
+  border-radius: 9999px;
+}
+
+@keyframes waveBar {
+  0%, 100% {
+    transform: scaleY(0.28);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.wave-bar {
+  transform-origin: center;
+  animation: waveBar 1.1s ease-in-out infinite;
+}
+
+@keyframes sheetUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-sheet-up {
+  animation: sheetUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave-bar,
+  .animate-sheet-up {
+    animation: none;
+  }
+}
+
+/* Safe area helper for mobile bottom nav */
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 8px);
+}
+
+/* Highlighted confidence tokens in parsed voice transcripts */
+.term-highlight {
+  background-color: #dde8f6;
+  color: #0c1a30;
+  border-bottom: 1.5px solid #2c528c;
+  padding: 0 3px;
+  border-radius: 3px;
+}
+
+/* Print-friendly PDF export styles for Reports */
+@media print {
+  @page {
+    margin: 14mm;
+    size: A4;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #102038 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .print-report {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .print-only {
+    display: flex !important;
+  }
+}
+
+.print-only {
+  display: none;
+}
+

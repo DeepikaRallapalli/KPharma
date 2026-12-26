@@ -1,0 +1,109 @@
+﻿Voice Entry User Flow & Mobile Screen Requirements
+________________
+
+
+1. Voice Entry User Flow
+[Start Session] 
+       │
+       ▼
+[Tap & Hold / Hands-Free Voice Trigger]
+       │
+       ▼
+[Real-Time Transcription & Visual Waveform]
+       │
+       ▼
+[AI Parsing & Classification into KODE Framework]
+       │
+       ▼
+[Interactive Preview & Structured Field Mapping] 
+       │
+       ├─► (Optional) Manual Polish / Voice Correction
+       │
+       ▼
+[Confirm & Log Entry]
+       │
+       ▼
+[Automated Updates to Weekly Summary & Deadlines]
+* Step 1: Initiation
+   * The user taps a dedicated mic button or uses a voice trigger ("Hey KODE, start daily wrap-up") on the mobile app interface.
+* Step 2: Natural Speech Input
+   * The brand manager speaks naturally about their day, mixing topics (e.g., "Met with Medical on the KOL deck, committed 50k for the new campaign, and need Sales feedback on sample kits by Friday").
+* Step 3: Real-Time Audio Feedback & Transcription
+   * Live audio waveforms and streaming text transcription provide immediate visual feedback.
+* Step 4: AI Field Extraction & Structuring
+   * The AI parses the transcript and maps extracted information directly into the four KODE categories:
+      * O (Operations & Approvals): Medical cross-functional ask; ₹50,000 budget committed.
+      * E (Execution & Follow-ups): Action item for Sales feedback; Due Date: Friday.
+* Step 5: Review & Confirmation
+   * The user sees a populated, card-based preview of the day page with confidence highlights. They can voice-correct ("Change budget to 60k") or tap to edit manually before finalizing.
+________________
+
+
+2. Mobile App Screen Requirements
+A. Main Day Page Screen (Default View)
+* Header Bar:
+   * Date selector, Day-of-Week toggle (Mon–Sat), and Brand/Cycle indicator.
+   * "Today's One Priority" callout banner at the very top.
+* KODE Section Cards:
+   * KPIs & Market Pulse (K): Metric comparison table (Target vs. Actual vs. Trend for Sales, Market Share, Rx Trend) with competitor move tags (Launch, Price, Campaign, Field tip).
+   * Operations & Approvals (O): Approval tracker (Item, MLR/Medical, Agency, Status), Budget Committed input line, and expandable Cross-Functional Asks checklist (Medical, Regulatory, Supply, Sales, Finance).
+   * Decisions & Insights (D): Structured grid for Decisions, Why, Agreed By, alongside dedicated text blocks for Field Feedback and KOL/Advisory Insights.
+   * Execution & Follow-ups (E): Interactive task list (Next Action, Owner, Due Date, Status checkbox), "Waiting On" section, and End-of-Day Wrap-up summary.
+* Persistent Audio Dock:
+   * Floating Action Button (FAB) with a microphone icon pinned to the bottom right/center for one-tap voice logging anywhere on the page.
+B. Active Voice Recording Overlay
+* Visualizer: Dynamic sound wave animation demonstrating real-time voice input capture.
+* Live Transcript Feed: Auto-scrolling text box showing transcribed speech.
+* Control Actions: Pause, Cancel, and "Done/Parse" buttons.
+C. Parsed Entry Review Screen
+* Split View / Card Stack: Displays raw voice transcript alongside mapped KODE fields.
+* Confidence Highlighting: Unclear terms (e.g., drug names, specific medical jargon) highlighted for quick user verification.
+* One-Tap Confirm: "Save to Journal" button that syncs data across search indexes and auto-populates weekly summaries.
+
+
+KODE Login and Brand Setup
+1. Sign in
+1. Work login (SSO). "Continue with Microsoft" or Okta, since most pharma companies already run one of these. This keeps it to brand managers only and lets IT control access.
+2. Fallback for smaller companies. Work email, then a 6-digit OTP. Personal Gmail is blocked.
+3. Role check. They confirm they're a Brand Manager, Senior BM, PM or Group PM. Field reps and MSLs are turned away, as the brief says. A company admin can also invite people.
+4. Fast unlock. After the first sign-in, Face ID or a fingerprint opens the app.
+5. Consent. One screen covering voice recording and data use under India's DPDP Act, plus a note that nothing is shared outside the company.
+2. Your profile (step 1 of 3)
+* Required: name, role, company and division (e.g. Diabetes, Cardio).
+* Optional: reporting manager, base location.
+3. Your brand (step 2 of 3)
+* Required: brand name and strength or SKUs (e.g. Glucora XR 10 mg), molecule, therapy area, and the current cycle (e.g. Cycle 1, Jan to Mar).
+* Optional: lifecycle stage (launch, growth, mature), the zones covered, and more brands (they can switch with the brand pill on the Day Page).
+4. Targets and market (step 3 of 3)
+This feeds the K card.
+* Required: cycle sales target in ₹.
+* Optional: market share target %, Rx target, and the data source (IQVIA, AWACS, or the company's sales MIS).
+* Top 3 competitor brands, which power the Launch, Price, Campaign and Field tip tags.
+5. Your team (can be added later)
+This feeds the O and E cards, so voice entries pick the right owner automatically.
+* Medical advisor, regulatory contact, supply or demand planner, sales head or zonal managers, finance partner.
+* Creative or digital agency names.
+* Approved budget for the cycle, so the day's "Budget committed" tracks against it.
+Then Land on the Day Page with an empty-state tip: "Tap the mic and tell me about your day."
+Setup
+* In step 2, "Add another brand" repeats the brand card: name and SKU, molecule, therapy area.
+* They mark one brand as primary. It opens by default.
+* Targets and competitors are set per brand in step 3, with one tab per brand.
+* The cycle is shared by default, with an option to set one per brand.
+* Team contacts are shared, with an override per brand (a different medical advisor or agency, for example).
+Day Page
+* The brand pill becomes a switcher: Glucora XR, Cardiozen, and All brands.
+* All brands is the default view. Each K, O, D and E item carries a small brand tag, and the K card stacks one mini KPI table per brand.
+* Today's One Priority stays one per day, across brands.
+* Cross-functional asks are grouped by team, each tagged with a brand, so one Medical meeting covers every brand's points.
+Voice entry
+* KODE tags the brand from what they say: the brand name, the molecule, or a SKU.
+* When it isn't clear ("the campaign"), the review screen flags it as Brand? · check, with one-tap brand chips.
+* Voice fix: "That was for Cardiozen."
+* An item can carry more than one brand, such as a shared CME.
+Reports and search
+* A weekly update per brand, plus a portfolio summary for the reporting manager.
+* Monthly brand review decks are made per brand.
+* Search can be filtered by brand: "Cardiozen decisions in Q1".
+Limit
+* Up to about 6 brands per person keeps the switcher and the All brands view readable on a phone.
